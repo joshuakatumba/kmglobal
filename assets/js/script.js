@@ -1,172 +1,151 @@
 'use strict';
 
-
+const CONTACT_EMAIL = 'solutions@kmglobal.com';
 
 /**
- * add Event on elements
+ * mobile navigation
  */
 
-const addEventOnElem = function (elem, type, callback) {
-  if (elem.length > 1) {
-    for (let i = 0; i < elem.length; i++) {
-      elem[i].addEventListener(type, callback);
-    }
-  } else {
-    elem.addEventListener(type, callback);
+const navbar = document.querySelector('[data-navbar]');
+const navTogglers = document.querySelectorAll('[data-nav-toggler]');
+const navbarLinks = document.querySelectorAll('[data-nav-link]');
+const overlay = document.querySelector('[data-overlay]');
+const openBtn = document.querySelector('.nav-open-btn');
+
+const setNav = function (open) {
+  navbar.classList.toggle('active', open);
+  overlay.classList.toggle('active', open);
+  if (openBtn) openBtn.setAttribute('aria-expanded', String(open));
+  if (open) navbar.querySelector('.nav-close-btn')?.focus();
+};
+
+navTogglers.forEach((btn) => btn.addEventListener('click', () => setNav(!navbar.classList.contains('active'))));
+navbarLinks.forEach((link) => link.addEventListener('click', () => setNav(false)));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navbar.classList.contains('active')) {
+    setNav(false);
+    openBtn?.focus();
   }
-}
-
-
+});
 
 /**
- * navbar toggle
+ * header hairline and back-to-top button after 80px of scroll
  */
 
-const navbar = document.querySelector("[data-navbar]");
-const navTogglers = document.querySelectorAll("[data-nav-toggler]");
-const navbarLinks = document.querySelectorAll("[data-nav-link]");
-const overlay = document.querySelector("[data-overlay]");
+const header = document.querySelector('[data-header]');
+const backTopBtn = document.querySelector('[data-back-top-btn]');
 
-const toggleNavbar = function () {
-  navbar.classList.toggle("active");
-  overlay.classList.toggle("active");
-}
+const onScroll = function () {
+  const scrolled = window.scrollY > 80;
+  header.classList.toggle('active', scrolled);
+  backTopBtn.classList.toggle('active', scrolled);
+};
 
-addEventOnElem(navTogglers, "click", toggleNavbar);
-
-const closeNavbar = function () {
-  navbar.classList.remove("active");
-  overlay.classList.remove("active");
-}
-
-addEventOnElem(navbarLinks, "click", closeNavbar);
-
-
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 /**
- * header & back top btn show when scroll down to 100px
+ * open the visitor's email app with the message filled in
+ * (used while a form has no endpoint, so nothing is ever claimed as sent when it was not)
  */
 
-const header = document.querySelector("[data-header]");
-const backTopBtn = document.querySelector("[data-back-top-btn]");
-
-const headerActive = function () {
-  if (window.scrollY > 80) {
-    header.classList.add("active");
-    backTopBtn.classList.add("active");
-  } else {
-    header.classList.remove("active");
-    backTopBtn.classList.remove("active");
-  }
-}
-
-addEventOnElem(window, "scroll", headerActive);
-
-
+const openMail = function (subject, body) {
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
 
 /**
- * product catalogue category filter
+ * tips sign-up (home)
  */
 
-const filterBtns = document.querySelectorAll("[data-filter-btn]");
-const catalogueItems = document.querySelectorAll("[data-catalogue-item]");
+document.querySelectorAll('[data-signup-form]').forEach((form) => {
+  const input = form.querySelector('input[type="email"]');
+  const help = form.querySelector('[data-form-help]');
 
-if (filterBtns.length && catalogueItems.length) {
-  addEventOnElem(filterBtns, "click", function () {
-    const selectedCategory = this.dataset.filter;
-
-    filterBtns.forEach((btn) => btn.classList.remove("active"));
-    this.classList.add("active");
-
-    catalogueItems.forEach((item) => {
-      const itemCategory = item.dataset.category;
-      const shouldShow = selectedCategory === "all" || itemCategory === selectedCategory;
-      item.style.display = shouldShow ? "" : "none";
-    });
-  });
-}
-
-
-
-/**
- * pre-fill application form when clicking a catalogue product CTA
- */
-
-const applyProductBtns = document.querySelectorAll("[data-apply-product]");
-const productSelect = document.querySelector("#product-interest");
-const applicationTypeSelect = document.querySelector("#application-type");
-const applicationSection = document.querySelector("#apply");
-
-if (applyProductBtns.length && productSelect) {
-  addEventOnElem(applyProductBtns, "click", function (event) {
-    event.preventDefault();
-    const productName = this.dataset.applyProduct;
-
-    if (productName) {
-      productSelect.value = productName;
-    }
-    if (applicationTypeSelect) {
-      applicationTypeSelect.value = "Product Quote / Order";
-    }
-    if (applicationSection) {
-      applicationSection.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-}
-
-
-
-/**
- * application form submission & validation
- */
-
-const applicationForm = document.querySelector("[data-application-form]");
-const applicationStatus = document.querySelector("[data-application-status]");
-
-if (applicationForm && applicationStatus) {
-  applicationForm.addEventListener("submit", async function (event) {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const submitBtn = applicationForm.querySelector("[type='submit']");
-    const endpoint = applicationForm.dataset.formEndpoint?.trim();
-
-    if (!applicationForm.checkValidity()) {
-      applicationForm.reportValidity();
+    const ok = input.checkValidity();
+    input.toggleAttribute('aria-invalid', !ok);
+    if (!ok) {
+      input.setAttribute('aria-describedby', help.id);
+      help.textContent = 'That address looks incomplete. Write it as name@business.com.';
+      input.focus();
       return;
     }
 
-    const formData = new FormData(applicationForm);
-    const fullName = formData.get("full_name");
-    const refId = "KMG-" + Math.floor(100000 + Math.random() * 900000);
+    const endpoint = form.dataset.formEndpoint?.trim();
 
-    if (submitBtn) {
-      submitBtn.disabled = true;
+    if (!endpoint) {
+      openMail('Send me tips', `Please add ${input.value.trim()} to the KM Global tips list.`);
+      help.textContent = 'Your email app should open with the request ready to send.';
+      return;
     }
 
     try {
-      if (endpoint) {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          body: formData,
-          headers: { Accept: "application/json" }
-        });
-        if (!response.ok) {
-          throw new Error("Submission failed");
-        }
-      }
-
-      applicationStatus.className = "application-status is-visible is-success";
-      applicationStatus.textContent =
-        `Thank you, ${fullName}! Your message (Ref: ${refId}) has been recorded.`;
-      applicationForm.reset();
+      const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('Subscribe failed');
+      help.textContent = `Thanks. Tips will go to ${input.value.trim()}.`;
+      form.reset();
     } catch (error) {
-      applicationStatus.className = "application-status is-visible is-error";
-      applicationStatus.textContent =
-        "We could not submit your application right now. Please try again or email solutions@kmglobal.com.";
+      help.textContent = `That did not go through. Try again in a minute, or write to ${CONTACT_EMAIL}.`;
+    }
+  });
+});
+
+/**
+ * contact form
+ */
+
+const contactForm = document.querySelector('[data-application-form]');
+const contactStatus = document.querySelector('[data-application-status]');
+
+if (contactForm && contactStatus) {
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const fields = [...contactForm.querySelectorAll('.form-control')];
+    let firstInvalid = null;
+    fields.forEach((field) => {
+      const ok = field.checkValidity();
+      field.toggleAttribute('aria-invalid', !ok);
+      if (!ok && !firstInvalid) firstInvalid = field;
+    });
+
+    if (firstInvalid) {
+      contactStatus.className = 'form-status is-error';
+      contactStatus.textContent = 'Please fill in every field. The email needs to look like name@business.com.';
+      firstInvalid.focus();
+      return;
+    }
+
+    const formData = new FormData(contactForm);
+    const fullName = String(formData.get('full_name')).trim();
+    const endpoint = contactForm.dataset.formEndpoint?.trim();
+
+    if (!endpoint) {
+      openMail(
+        `Message from ${fullName}`,
+        `${formData.get('message')}\n\n${fullName}\n${formData.get('email')}\n${formData.get('contact')}`
+      );
+      contactStatus.className = 'form-status is-success';
+      contactStatus.textContent = `Your email app should open with your message ready to send. If it does not, write to ${CONTACT_EMAIL}.`;
+      return;
+    }
+
+    const submitBtn = contactForm.querySelector('[type="submit"]');
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: formData, headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('Submission failed');
+      contactStatus.className = 'form-status is-success';
+      contactStatus.textContent = `Thanks, ${fullName}. We got your message and will reply by email.`;
+      contactForm.reset();
+    } catch (error) {
+      contactStatus.className = 'form-status is-error';
+      contactStatus.textContent = `We could not send your message right now. Please try again or email ${CONTACT_EMAIL}.`;
     } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-      }
+      submitBtn.disabled = false;
     }
   });
 }
