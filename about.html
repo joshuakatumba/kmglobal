@@ -3,18 +3,16 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Why Us - KM Global</title>
-  <meta name="description"
-    content="Clear help with zero tech jargon. KM Global supports restaurants, shops, and offices with branding and everyday IT.">
+  <meta name="description" content="Why restaurants, shops and local offices work with KM Global: made for everyday businesses, strong branding and simple support.">
+  <script>document.documentElement.classList.add('js');</script>
 
-  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/css/style.css">
-
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 <body id="top">
@@ -22,45 +20,46 @@
   <header class="header" data-header>
     <div class="container">
 
-      <a href="./index.html" class="logo">kmglobal</a>
+      <a href="./index.html" class="logo">
+        <img src="./favicon.svg" width="32" height="32" alt="" class="logo-mark">
+        kmglobal
+      </a>
 
-      <nav class="navbar" data-navbar>
+      <nav class="navbar" id="site-nav" aria-label="Main" data-navbar>
 
-        <div class="wrapper">
-          <a href="./index.html" class="logo">kmglobal</a>
+        <div class="nav-wrapper">
+          <a href="./index.html" class="logo">
+            <img src="./favicon.svg" width="32" height="32" alt="" class="logo-mark">
+            kmglobal
+          </a>
 
-          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
-            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          <button class="icon-btn nav-close-btn" aria-label="Close menu" data-nav-toggler>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
 
         <ul class="navbar-list">
-
           <li class="navbar-item">
             <a href="./index.html" class="navbar-link" data-nav-link>Home</a>
           </li>
-
           <li class="navbar-item">
             <a href="./services.html" class="navbar-link" data-nav-link>Services</a>
           </li>
-
           <li class="navbar-item">
-            <a href="./about.html" class="navbar-link" data-nav-link>Why Us</a>
+            <a href="./about.html" class="navbar-link" data-nav-link aria-current="page">Why us</a>
           </li>
-
           <li class="navbar-item">
             <a href="./contact.html" class="navbar-link" data-nav-link>Contact</a>
           </li>
-
         </ul>
 
       </nav>
 
-      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
-      </button>
+      <a href="./contact.html" class="btn btn-primary btn-sm header-cta">Contact us</a>
 
-      <a href="./contact.html" class="btn btn-primary has-before has-after">Contact Us</a>
+      <button class="icon-btn nav-open-btn" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false" data-nav-toggler>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
 
       <div class="overlay" data-nav-toggler data-overlay></div>
 
@@ -68,322 +67,88 @@
   </header>
 
   <main>
-    <article>
 
-      <section class="section feature page-section" id="feature" aria-label="feature">
-        <div class="container">
+    <section class="page-head" aria-labelledby="why-title">
+      <div class="container">
+        <h1 class="h1" id="why-title">Why work with us</h1>
+      </div>
+    </section>
 
-          <figure class="feature-banner">
-            <img src="./assets/images/feature-banner.png" width="582" height="585" loading="lazy"
-              alt="KM Global business support" class="w-100">
-          </figure>
+    <div class="container why-layout">
 
-          <div class="feature-content">
-
-            <p class="section-subtitle has-before">Why Work With Us</p>
-
-            <ul class="feature-list">
-
-              <li>
-                <div class="feature-card">
-
-                  <div class="card-icon" style="--color: 174, 77%, 50%">
-                    <ion-icon name="rocket-sharp" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <div>
-                    <h3 class="h3 card-title">Made for Everyday Businesses</h3>
-
-                    <p class="card-text">
-                      From restaurants to local shops and offices, we focus on tools that help you serve customers
-                      better.
-                    </p>
-                  </div>
-
-                </div>
-              </li>
-
-              <li>
-                <div class="feature-card">
-
-                  <div class="card-icon" style="--color: 241, 77%, 63%;">
-                    <ion-icon name="people-sharp" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <div>
-                    <h3 class="h3 card-title">Strong Business Branding</h3>
-
-                    <p class="card-text">
-                      A clean look and clear message so people recognize and trust your business.
-                    </p>
-                  </div>
-
-                </div>
-              </li>
-
-              <li>
-                <div class="feature-card">
-
-                  <div class="card-icon" style="--color: 343, 98%, 60%;">
-                    <ion-icon name="headset-sharp" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <div>
-                    <h3 class="h3 card-title">Simple Support</h3>
-
-                    <p class="card-text">
-                      Practical help with your website, business email, and daily tech without confusing terms.
-                    </p>
-                  </div>
-
-                </div>
-              </li>
-
-            </ul>
-
+      <div class="figure-panel">
+            <div class="figure" data-figure="router" data-label="A router whose antennas lean toward the pointer"></div>
+            <p class="figure-caption" aria-hidden="true"><span>Support that answers</span></p>
           </div>
 
-        </div>
-      </section>
+      <ul class="why-list" aria-label="Reasons to work with us">
+          <li class="why-item">
+            <h2 class="h3">Made for everyday businesses</h2>
+            <p>From restaurants to local shops and offices, we focus on tools that help you serve customers better.</p>
+          </li>
+          <li class="why-item">
+            <h2 class="h3">Strong business branding</h2>
+            <p>A clean look and clear message so people recognize and trust your business.</p>
+          </li>
+          <li class="why-item">
+            <h2 class="h3">Simple support</h2>
+            <p>Practical help with your website, business email, and daily tech without confusing terms.</p>
+          </li>
+      </ul>
 
-    </article>
+    </div>
+
   </main>
 
   <footer class="footer">
     <div class="container">
 
-      <div class="footer-top section">
+      <div class="footer-top">
 
         <div class="footer-brand">
-
-          <p class="footer-list-title">About KM Global</p>
+          <a href="./index.html" class="logo">
+            <img src="./favicon.svg" width="32" height="32" alt="" class="logo-mark">
+            kmglobal
+          </a>
 
           <p class="footer-text">
             We help restaurants, shops, and local businesses build a strong brand and use simple technology that works.
           </p>
 
-          <ul class="social-list">
-
-            <li>
-              <a href="./contact.html" class="social-link" aria-label="YouTube">
-                <ion-icon name="logo-youtube"></ion-icon>
-              </a>
-            </li>
-
-            <li>
-              <a href="./contact.html" class="social-link" aria-label="Twitter">
-                <ion-icon name="logo-twitter"></ion-icon>
-              </a>
-            </li>
-
-            <li>
-              <a href="./contact.html" class="social-link" aria-label="LinkedIn">
-                <ion-icon name="logo-linkedin"></ion-icon>
-              </a>
-            </li>
-
-            <li>
-              <a href="./contact.html" class="social-link" aria-label="Mail">
-                <ion-icon name="mail-outline"></ion-icon>
-              </a>
-            </li>
-
-          </ul>
-
+          <a href="mailto:solutions@kmglobal.com" class="text-link">solutions@kmglobal.com</a>
         </div>
 
         <ul class="footer-list">
-
-          <li>
-            <p class="footer-list-title">Services</p>
-          </li>
-
-          <li>
-            <a href="./services.html" class="footer-link">Web Design</a>
-          </li>
-
-          <li>
-            <a href="./services.html" class="footer-link">Online Shops</a>
-          </li>
-
-          <li>
-            <a href="./services.html" class="footer-link">Google Search (SEO)</a>
-          </li>
-
-          <li>
-            <a href="./services.html" class="footer-link">Branding &amp; IT Support</a>
-          </li>
-
-          <li>
-            <a href="./contact.html" class="footer-link">Contact Us</a>
-          </li>
-
+          <li><p class="footer-list-title">Services</p></li>
+          <li><a href="./services.html" class="footer-link">Web design</a></li>
+          <li><a href="./services.html" class="footer-link">Online shops</a></li>
+          <li><a href="./services.html" class="footer-link">Google Search (SEO)</a></li>
+          <li><a href="./services.html" class="footer-link">Branding and IT support</a></li>
         </ul>
 
         <ul class="footer-list">
-
-          <li>
-            <p class="footer-list-title">Company</p>
-          </li>
-
-          <li>
-            <a href="./index.html" class="footer-link">Home</a>
-          </li>
-
-          <li>
-            <a href="./about.html" class="footer-link">Why KM Global</a>
-          </li>
-
-          <li>
-            <a href="./services.html" class="footer-link">Our Services</a>
-          </li>
-
-          <li>
-            <a href="./contact.html" class="footer-link">Contact Us</a>
-          </li>
-
-        </ul>
-
-        <ul class="footer-list">
-
-          <li>
-            <p class="footer-list-title">Showcase</p>
-          </li>
-
-          <li>
-            <ul class="insta-post">
-
-              <li>
-                <div class="insta-card">
-
-                  <figure class="post-banner">
-                    <img src="./assets/images/insta-post-1.jpg" width="77" height="63" loading="lazy"
-                      alt="KM Global work" class="img-cover">
-                  </figure>
-
-                  <a href="./services.html" class="card-content">
-                    <ion-icon name="hardware-chip-outline" aria-hidden="true"></ion-icon>
-                  </a>
-
-                </div>
-              </li>
-
-              <li>
-                <div class="insta-card">
-
-                  <figure class="post-banner">
-                    <img src="./assets/images/insta-post-2.jpg" width="77" height="63" loading="lazy"
-                      alt="KM Global web" class="img-cover">
-                  </figure>
-
-                  <a href="./services.html" class="card-content">
-                    <ion-icon name="cloud-outline" aria-hidden="true"></ion-icon>
-                  </a>
-
-                </div>
-              </li>
-
-              <li>
-                <div class="insta-card">
-
-                  <figure class="post-banner">
-                    <img src="./assets/images/insta-post-3.jpg" width="77" height="63" loading="lazy"
-                      alt="KM Global branding" class="img-cover">
-                  </figure>
-
-                  <a href="./services.html" class="card-content">
-                    <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
-                  </a>
-
-                </div>
-              </li>
-
-              <li>
-                <div class="insta-card">
-
-                  <figure class="post-banner">
-                    <img src="./assets/images/insta-post-4.jpg" width="77" height="63" loading="lazy"
-                      alt="KM Global support" class="img-cover">
-                  </figure>
-
-                  <a href="./services.html" class="card-content">
-                    <ion-icon name="wifi-outline" aria-hidden="true"></ion-icon>
-                  </a>
-
-                </div>
-              </li>
-
-              <li>
-                <div class="insta-card">
-
-                  <figure class="post-banner">
-                    <img src="./assets/images/insta-post-5.jpg" width="77" height="63" loading="lazy"
-                      alt="KM Global hosting" class="img-cover">
-                  </figure>
-
-                  <a href="./services.html" class="card-content">
-                    <ion-icon name="server-outline" aria-hidden="true"></ion-icon>
-                  </a>
-
-                </div>
-              </li>
-
-              <li>
-                <div class="insta-card">
-
-                  <figure class="post-banner">
-                    <img src="./assets/images/insta-post-6.jpg" width="77" height="63" loading="lazy"
-                      alt="KM Global contact" class="img-cover">
-                  </figure>
-
-                  <a href="./contact.html" class="card-content">
-                    <ion-icon name="headset-outline" aria-hidden="true"></ion-icon>
-                  </a>
-
-                </div>
-              </li>
-
-            </ul>
-          </li>
-
+          <li><p class="footer-list-title">Company</p></li>
+          <li><a href="./index.html" class="footer-link">Home</a></li>
+          <li><a href="./about.html" class="footer-link">Why KM Global</a></li>
+          <li><a href="./services.html" class="footer-link">Our services</a></li>
+          <li><a href="./contact.html" class="footer-link">Contact us</a></li>
         </ul>
 
       </div>
 
       <div class="footer-bottom">
-
-        <p class="copyright">
-          &copy; 2026 KM Global. All Rights Reserved.
-        </p>
-
-        <ul class="footer-bottom-list">
-
-          <li>
-            <a href="./contact.html" class="footer-bottom-link">Terms &amp; Conditions</a>
-          </li>
-
-          <li>
-            <a href="./contact.html" class="footer-bottom-link">Privacy Policy</a>
-          </li>
-
-          <li>
-            <a href="./contact.html" class="footer-bottom-link">Contact Us</a>
-          </li>
-
-        </ul>
-
+        <p class="copyright">&copy; 2026 KM Global. All rights reserved.</p>
       </div>
 
     </div>
   </footer>
 
-  <a href="#top" class="back-top-btn has-after active" aria-label="back to top" data-back-top-btn>
-    <ion-icon name="arrow-up" aria-hidden="true"></ion-icon>
+  <a href="#top" class="back-top-btn" aria-label="Back to top" data-back-top-btn>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
   </a>
 
   <script src="./assets/js/script.js" defer></script>
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script type="module" src="./assets/js/figures.js"></script>
 
 </body>
 
