@@ -7,7 +7,7 @@ import { reducedMotion } from '../../lib/utils';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const QUERY = 'restaurant near me';
+const QUERY = 'office supplies near me';
 
 export function Journey() {
   const root = useRef(null), typed = useRef(null);
@@ -20,15 +20,13 @@ export function Journey() {
   useGSAP(() => {
     if (!pinned) return;
     const count = { n: 0 };
-    const route = root.current.querySelector('.route'), len = route.getTotalLength();
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
     tl.to(count, { n: QUERY.length, duration: 0.4, onUpdate: () => { typed.current.textContent = QUERY.slice(0, Math.round(count.n)); } }, 0)
       .from('.result', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.2, ease: 'power2.out' }, 0.38)
-      .from('.site-hero > *', { y: 28, autoAlpha: 0, stagger: 0.08, duration: 0.25, ease: 'power2.out' }, 1)
-      .from('.site-dish', { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.25, ease: 'power2.out' }, 1.3)
-      .from('.ticket', { y: 60, autoAlpha: 0, stagger: 0.2, duration: 0.3, ease: 'back.out(1.6)' }, 2.05)
-      .fromTo(route, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6 }, 3.05)
-      .from('.map-pin', { scale: 0, transformOrigin: '50% 100%', duration: 0.2, ease: 'back.out(2.5)' }, 3.6)
+      .from('.ticket', { y: 60, autoAlpha: 0, stagger: 0.25, duration: 0.3, ease: 'back.out(1.6)' }, 1.05)
+      .from('.task', { x: 40, autoAlpha: 0, stagger: 0.1, duration: 0.2, ease: 'power2.out' }, 2.02)
+      .from('.bar', { scaleX: 0, transformOrigin: '0 50%', stagger: 0.1, duration: 0.4, ease: 'power2.out' }, 2.2)
+      .from('.chat', { y: 30, autoAlpha: 0, stagger: 0.18, duration: 0.2, ease: 'back.out(1.6)' }, 3.05)
       .to({}, { duration: 0.2 }, 3.8);
     ScrollTrigger.create({
       trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.4, animation: tl,
@@ -47,12 +45,12 @@ export function Journey() {
       <div className="journey-stage">
         <div className="container journey-grid">
           <div>
-            <h2 className="h2">How a search becomes a visit</h2>
-            <ol className="journey-steps">
+            <h2 className="h2">One partner for all your business technology</h2>
+            <ul className="journey-steps">
               {STEPS.map((s, i) => (
-                <li key={s.title} className={`journey-step ${step === i ? 'is-active' : ''}`}><h3 className="h3">{s.title}</h3><p>{s.text}</p></li>
+                <li key={s.title} className={`journey-step ${step === i ? 'is-active' : ''}`}><span className="icon-chip"><s.icon aria-hidden="true" /></span><div><h3 className="h3">{s.title}</h3><p>{s.text}</p></div></li>
               ))}
-            </ol>
+            </ul>
           </div>
 
           <div className="phone" aria-hidden="true">
@@ -62,28 +60,30 @@ export function Journey() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
                   <span ref={typed}>{QUERY}</span>
                 </div>
-                <div className="result result-you"><strong>Your business</strong><span>Open now. Menu, bookings and directions.</span></div>
+                <div className="result result-you"><strong>Your business</strong><span>Open now. Products, prices and directions.</span></div>
                 {[0, 1, 2].map((i) => <div key={i} className="result"><i /><i /></div>)}
               </div>
 
-              <div className={`${screen(1)} screen-site`}>
-                <div className="site-hero"><strong>Your business</strong><span>Lunch and dinner, every day</span><b>Book a table</b></div>
-                <div className="site-dishes">{[0, 1, 2, 3].map((i) => <div key={i} className="site-dish"><i /><u /></div>)}</div>
+              <div className={`${screen(1)} screen-book`}>
+                <strong>Orders</strong>
+                <div className="ticket"><strong>Order 1</strong><span>3 items, pick up today</span><em>Paid online</em></div>
+                <div className="ticket"><strong>Order 2</strong><span>1 item, deliver tomorrow</span><em>Paid online</em></div>
               </div>
 
-              <div className={`${screen(2)} screen-book`}>
-                <div className="ticket"><strong>Table for two</strong><span>Friday, 7:00 pm</span><em>Booked</em></div>
-                <div className="ticket"><strong>Order to collect</strong><span>3 items, ready in 20 minutes</span><em>Received</em></div>
+              <div className={`${screen(2)} screen-app`}>
+                <strong>Today</strong>
+                {[['Stock count', 82], ['Deliveries', 55], ['Staff on shift', 100]].map(([name, done]) => (
+                  <div key={name} className="task"><span>{name}</span><b><i className="bar" style={{ width: `${done}%` }} /></b></div>
+                ))}
+                <div className="task-add">Add a task</div>
               </div>
 
-              <div className={`${screen(3)} screen-map`}>
-                <svg viewBox="0 0 280 560" preserveAspectRatio="xMidYMid slice">
-                  <rect width="280" height="560" fill="#dcdbff" />
-                  <g fill="#fff"><rect x="-10" y="-10" width="92" height="140" rx="8" /><rect x="104" y="-10" width="200" height="84" rx="8" /><rect x="104" y="96" width="80" height="150" rx="8" /><rect x="206" y="96" width="90" height="150" rx="8" /><rect x="-10" y="152" width="92" height="180" rx="8" /><rect x="104" y="268" width="190" height="96" rx="8" /><rect x="-10" y="354" width="92" height="220" rx="8" /><rect x="104" y="386" width="80" height="190" rx="8" /><rect x="206" y="386" width="90" height="190" rx="8" /></g>
-                  <path className="route" d="M195 540 V375 H93 V257 H195 V170" fill="none" stroke="#2e2aeb" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-                  <g className="map-pin"><path d="M195 172c-6-14-24-26-24-46a24 24 0 0 1 48 0c0 20-18 32-24 46z" fill="#ffde56" stroke="#0f0c6b" strokeWidth="3" /><circle cx="195" cy="126" r="8" fill="#0f0c6b" /></g>
-                </svg>
-                <div className="map-card"><strong>Your business</strong><span>You have arrived</span></div>
+              <div className={`${screen(3)} screen-chat`}>
+                <strong>kmglobal support</strong>
+                <p className="chat me">The office Wi-Fi has stopped working.</p>
+                <p className="chat">We are looking at it now.</p>
+                <p className="chat">Fixed. Please try again.</p>
+                <p className="chat me">It works. Thank you!</p>
               </div>
             </div>
           </div>

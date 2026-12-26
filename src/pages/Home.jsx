@@ -1,5 +1,6 @@
 import { Hero } from './home/Hero';
 import { Journey } from './home/Journey';
+import { Solutions } from './home/Solutions';
 import { Lights } from './home/Lights';
 import { Tips } from './home/Tips';
 import { Link } from '../lib/router';
@@ -9,14 +10,15 @@ export function Home() {
   return (
     <>
       <Hero />
+      <Solutions />
       <Journey />
       <section className="founder">
         <div className="container">
-          <img className="founder-photo" src={founder} width="917" height="1024" loading="lazy" alt="kmglobal founder" />
+          <div className="photo framed founder-photo"><img src={founder} width="917" height="1024" loading="lazy" alt="kmglobal founder" /></div>
           <div className="founder-copy">
-            <h2 className="h2">Turn first impressions into loyal customers</h2>
-            <p>Your business deserves to be the first choice, not overlooked. When customers search for what you offer, a sharp website and memorable brand turn interest into real bookings, orders, and walk-in visits.</p>
-            <p>Whether you run a busy restaurant, a growing shop, or a local office, kmglobal gives your business the online presence, branding, and reliable everyday tech to stand out and win trust faster.</p>
+            <h2 className="h2">A technology partner for your business</h2>
+            <p>kmglobal technologies is an IT company and solution provider. We help you choose the right technology, put it in place, and keep it working.</p>
+            <p>Whether you run an office, a shop, a restaurant or a growing company, you deal with one team for your website, apps, hosting, branding and IT support.</p>
             <Link to="/about" className="text-link">Why work with us</Link>
           </div>
         </div>

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { BorderBeam } from '@/components/magicui/border-beam';
 import { Button } from '../components/Button';
+import { Mail } from 'lucide-react';
+import { Photo } from '../components/Photo';
 import { Reply } from '../components/Reply';
 import { EMAIL } from '../content';
 import { submit } from '../lib/forms';
 import { store } from '../lib/utils';
-import photo from '../assets/contact-person.webp';
 
 export function Contact() {
   const [message, setMessage] = useState('');
@@ -49,8 +50,8 @@ export function Contact() {
       <div className="container contact-layout">
         <div className="contact-info">
           <h1 className="h1">Send us a message</h1>
-          <p>Or write to <a href={`mailto:${EMAIL}`} className="text-link">{EMAIL}</a></p>
-          <img src={photo} width="800" height="800" alt="Smiling support representative on the phone" />
+          <a href={`mailto:${EMAIL}`} className="contact-mail"><span className="icon-chip"><Mail aria-hidden="true" /></span>{EMAIL}</a>
+          <Photo name="message" framed ratio={4 / 3} sizes="(min-width: 900px) 460px, 90vw" />
         </div>
         <div className="form-card" onFocus={() => setFocused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
           <form onSubmit={onSubmit} noValidate aria-label="Contact form">

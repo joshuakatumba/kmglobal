@@ -6,22 +6,22 @@ import { isSmall, reducedMotion } from '../lib/utils';
 
 const C = {
   cobalt: '#2e2aeb', deep: '#1a16b0', night: '#0f0c6b', lilac: '#a9a7ff',
-  pale: '#dcdbff', white: '#ffffff', sun: '#ffde56', amber: '#ffb92e',
+  pale: '#dcdbff', white: '#ffffff', sun: '#ffde56', amber: '#ffb92e', red: '#d9213a',
 };
 
 // w = width, h = height, wall / trim colours, stripes = awning colours
 const SHOPS = [
-  { name: 'Tailor',     w: 2.8, h: 3.5, wall: C.pale,  trim: C.deep,  stripes: [C.sun, C.white] },
-  { name: 'Hotel',      w: 3.0, h: 5.0, wall: C.deep,  trim: C.lilac, stripes: [C.white, C.lilac] },
-  { name: 'Bakery',     w: 2.7, h: 3.2, wall: C.sun,   trim: C.deep,  stripes: [C.white, C.cobalt] },
-  { name: 'Salon',      w: 2.6, h: 4.0, wall: C.lilac, trim: C.night, stripes: [C.white, C.sun] },
-  { name: 'Restaurant', w: 3.6, h: 3.5, wall: C.white, trim: C.deep,  stripes: [C.sun, C.white] },
+  { name: 'Market',     w: 2.8, h: 3.5, wall: C.pale,  trim: C.deep,  stripes: [C.sun, C.white] },
+  { name: 'Hotel',      w: 3.0, h: 4.3, wall: C.deep,  trim: C.lilac, stripes: [C.white, C.lilac] },
+  { name: 'School',     w: 2.9, h: 3.3, wall: C.sun,   trim: C.deep,  stripes: [C.white, C.cobalt] },
+  { name: 'Clinic',     w: 2.6, h: 3.9, wall: C.lilac, trim: C.night, stripes: [C.white, C.red] },
+  { name: 'Restaurant', w: 3.4, h: 3.5, wall: C.white, trim: C.deep,  stripes: [C.sun, C.white] },
   { name: 'kmglobal',   w: 3.0, h: 3.7, wall: C.deep,  trim: C.lilac, stripes: [C.lilac, C.white], mark: true },
-  { name: 'Shop',       w: 2.8, h: 3.3, wall: C.sun,   trim: C.night, stripes: [C.cobalt, C.white] },
-  { name: 'Pharmacy',   w: 3.1, h: 4.1, wall: C.pale,  trim: C.deep,  stripes: [C.white, C.cobalt] },
-  { name: 'Café',       w: 2.6, h: 3.3, wall: C.lilac, trim: C.night, stripes: [C.sun, C.white] },
-  { name: 'Studio',     w: 2.8, h: 4.6, wall: C.white, trim: C.deep,  stripes: [C.cobalt, C.white] },
-  { name: 'Market',     w: 3.4, h: 3.2, wall: C.deep,  trim: C.lilac, stripes: [C.sun, C.white] },
+  { name: 'Shop',       w: 2.7, h: 3.3, wall: C.sun,   trim: C.night, stripes: [C.red, C.white] },
+  { name: 'Office',     w: 3.1, h: 4.3, wall: C.pale,  trim: C.deep,  stripes: [C.white, C.cobalt] },
+  { name: 'Pharmacy',   w: 2.8, h: 3.4, wall: C.lilac, trim: C.night, stripes: [C.sun, C.white] },
+  { name: 'Factory',    w: 3.0, h: 3.9, wall: C.white, trim: C.deep,  stripes: [C.red, C.white] },
+  { name: 'Salon',      w: 2.8, h: 3.3, wall: C.deep,  trim: C.lilac, stripes: [C.sun, C.white] },
 ];
 
 const MARK = [
@@ -194,10 +194,10 @@ function buildShop(spec, i, shared, reduced) {
     if ('shutter' in to) gsap.to(state, { shutter: to.shutter, duration: 1.1, delay: delay + 0.1, ease: 'power3.inOut', onUpdate: apply, overwrite: 'auto' });
     if ('sign' in to) gsap.to(state, { sign: to.sign, duration: 0.9, delay: delay + 0.35, ease: to.sign ? 'back.out(1.6)' : 'power2.in', onUpdate: apply, overwrite: 'auto' });
   };
-  shop.toggle = (openIt, delay, instant) => {
+  shop.toggle = (openIt, delay) => {
     shop.open = openIt;
     const v = openIt ? 1 : 0;
-    if (instant) { Object.assign(state, { shutter: v, sign: v, lights: v }); apply(); } else shop.set({ shutter: v, sign: v, lights: v }, delay);
+    shop.set({ shutter: v, sign: v, lights: v }, delay);
   };
   g.traverse((o) => { o.userData.shop = shop; });
   return shop;
@@ -269,7 +269,7 @@ export async function createStreet(el, mode) {
   scene.add(sunLight);
 
   const shared = { shutter: shutterTexture(), glow: glowTexture() };
-  const specs = single ? [{ ...SHOPS[4], name: 'Your shop', h: 4.1, stripes: [C.sun, C.white] }] : small && innerHeight > innerWidth ? SHOPS.slice(1, 10) : SHOPS;
+  const specs = single ? [{ ...SHOPS[4], name: 'Your business', h: 4.1, stripes: [C.sun, C.white] }] : small && innerHeight > innerWidth ? SHOPS.slice(1, 10) : SHOPS;
   const gap = 0.14;
   const total = specs.reduce((s, x) => s + x.w + gap, -gap);
   // centre the row on the restaurant, office and shop
@@ -292,11 +292,37 @@ export async function createStreet(el, mode) {
   }
 
   const mark = scene.getObjectByName('mark');
+  // the network: a glowing line hops from the kmglobal roof to every other roof, carrying light
+  const hub = specs.findIndex((s) => s.mark);
+  const hops = [];
+  if (!single) {
+    const roof = (k) => new THREE.Vector3(shops[k].group.position.x + (k === hub ? 0 : 0.35), specs[k].h + 0.26, 0.02);
+    const line = new THREE.MeshBasicMaterial({ color: C.sun });
+    const spark = new THREE.MeshBasicMaterial({ color: C.white });
+    const link = (from, to, order) => {
+      const a = roof(from), b = roof(to);
+      const top = new THREE.Vector3((a.x + b.x) / 2, Math.max(a.y, b.y) + 0.85, 0.02);
+      const curve = new THREE.QuadraticBezierCurve3(a, top, b);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.035, 6), line);
+      tube.geometry.setDrawRange(0, 0);
+      const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10), spark);
+      pulse.visible = false;
+      const node = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), line);
+      node.position.copy(b); node.scale.setScalar(0.001);
+      scene.add(tube, pulse, node);
+      const hop = { curve, pulse, node, order, to, on: 0, draw: { v: 0 } };
+      hop.apply = () => tube.geometry.setDrawRange(0, Math.floor(hop.draw.v * 40) * 36);
+      hops.push(hop);
+    };
+    for (let k = hub; k < specs.length - 1; k++) link(k, k + 1, k - hub);
+    for (let k = hub; k > 0; k--) link(k, k - 1, hub - k);
+  }
+
   const van = buildVan();
   const people = [];
   if (!single) {
     van.position.set(-6.2, -0.15, 2.9); scene.add(van);
-    [[C.sun, '#7a4a2b'], [C.white, '#5a3420'], [C.night, '#c98d62'], [C.amber, '#4a2a1a'], [C.white, '#8d5a38'], [C.sun, '#e0ad86'], [C.night, '#6b3f26']]
+    [[C.sun, '#7a4a2b'], [C.white, '#5a3420'], [C.night, '#c98d62'], [C.red, '#4a2a1a'], [C.white, '#8d5a38'], [C.sun, '#e0ad86'], [C.night, '#6b3f26']]
       .forEach(([col, skin], i) => {
         const p = buildPerson(col, skin);
         p.position.set(-15 + i * 4.7, 0.05, 1.1 + (i % 3) * 0.2);
@@ -315,7 +341,7 @@ export async function createStreet(el, mode) {
     }
   }
 
-  const view = { az: single ? 0.5 : -0.16, el: single ? 0.24 : 0.17, zoom: 1, x: 0 };
+  const view = { az: single ? 0.5 : -0.16, el: single ? 0.24 : 0.17, zoom: 1, x: 0, pan: 0 };
   const eased = { px: 0, py: 0 }, pointer = { x: 0, y: 0 };
   let W = 0, H = 0;
 
@@ -324,8 +350,9 @@ export async function createStreet(el, mode) {
     const dist = span / 2 / Math.tan(THREE.MathUtils.degToRad(8)) / view.zoom;
     const az = view.az + eased.px * 0.07, e = view.el + eased.py * 0.03;
     const ty = single ? 2.3 : 2.05;
-    camera.position.set(view.x + Math.sin(az) * Math.cos(e) * dist, ty + Math.sin(e) * dist, Math.cos(az) * Math.cos(e) * dist);
-    camera.lookAt(view.x, ty, 0);
+    const x = view.x + view.pan;
+    camera.position.set(x + Math.sin(az) * Math.cos(e) * dist, ty + Math.sin(e) * dist, Math.cos(az) * Math.cos(e) * dist);
+    camera.lookAt(x, ty, 0);
   };
   const render = () => { place(); renderer.render(scene, camera); };
 
@@ -341,11 +368,20 @@ export async function createStreet(el, mode) {
   resize();
 
   let visible = true, last = 0;
+  const born = performance.now() + 4500;
   const frame = (t) => {
     if (small && t - last < 30) return; // 30 frames a second is plenty on a phone, and kinder to the battery
     const dt = Math.min((t - last) / 1000, 0.05); last = t;
     eased.px += (pointer.x - eased.px) * 0.05; eased.py += (pointer.y - eased.py) * 0.05;
     if (mark) mark.rotation.y = Math.sin(t / 1600) * 0.55;
+    hops.forEach((hop) => {
+      if (!hop.on) return;
+      // pulses leave the office and pass from roof to roof
+      const p = (t / 1000 * 0.75 - hop.order) % 4;
+      hop.pulse.visible = p >= 0 && p <= 1;
+      if (hop.pulse.visible) hop.curve.getPoint(p, hop.pulse.position);
+    });
+    if (!single && small) view.pan = t < born ? 0 : Math.sin((t - born) / 5200) * 4.6; // phones see a few buildings at a time, so stroll past the rest
     if (!single) {
       van.position.x += dt * 1.5; if (van.position.x > 22) van.position.x = -22;
       people.forEach((p, i) => {
@@ -383,11 +419,17 @@ export async function createStreet(el, mode) {
 
   const api = {
     view, render, canvas,
-    openAll({ instant = false } = {}) {
-      // from the middle outwards, like a street waking up
-      shops.map((s) => [s, Math.abs(s.group.position.x)]).sort((a, b) => a[1] - b[1])
-        .forEach(([s], i) => s.toggle(true, 0.35 + i * 0.22, instant));
-      if (reduced) render();
+    /** The office opens, then switches on its neighbours one after another along the network. */
+    openAll() {
+      const finish = () => hops.forEach((h) => { h.draw.v = 1; h.apply(); h.node.scale.setScalar(1); });
+      if (reduced) { shops.forEach((s) => s.toggle(true)); finish(); render(); return; }
+      shops[hub].toggle(true, 0.5);
+      hops.forEach((h) => {
+        const at = 1.5 + h.order * 0.55;
+        gsap.to(h.draw, { v: 1, duration: 0.55, delay: at, ease: 'none', onUpdate: h.apply });
+        gsap.to(h.node.scale, { x: 1, y: 1, z: 1, duration: 0.4, delay: at + 0.5, ease: 'back.out(3)', onStart: () => { h.on = 1; } });
+        shops[h.to].toggle(true, at + 0.45);
+      });
     },
     setNight(on) {
       // the logo on the roof lights up at night
@@ -400,6 +442,7 @@ export async function createStreet(el, mode) {
       listeners.abort(); sizes.disconnect(); seen.disconnect();
       renderer.setAnimationLoop(null);
       shops.forEach((s) => gsap.killTweensOf(s.state));
+      hops.forEach((h) => gsap.killTweensOf([h.draw, h.node.scale]));
       arcs.forEach((a) => gsap.killTweensOf(a.scale));
       gsap.killTweensOf([skyLight, skyLight.color, sunLight]);
       scene.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } });

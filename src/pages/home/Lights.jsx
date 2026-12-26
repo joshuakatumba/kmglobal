@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/Button';
 import { useRoute } from '../../lib/router';
-import { saveData, store } from '../../lib/utils';
+import { store } from '../../lib/utils';
 
 export function Lights() {
   const { go } = useRoute();
@@ -13,7 +13,6 @@ export function Lights() {
 
   // p5.js is large, so it is only fetched when the sign is close to view
   useEffect(() => {
-    if (saveData()) return;
     let gone = false;
     const io = new IntersectionObserver(async ([e]) => {
       if (!e.isIntersecting) return;

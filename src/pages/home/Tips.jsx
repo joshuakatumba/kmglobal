@@ -28,7 +28,7 @@ export function Tips() {
   return (
     <section className="tips">
       <div className="container split">
-        <h2 className="h2">Get simple tips on business branding and useful tech</h2>
+        <h2 className="h2">Get simple tips on business technology</h2>
         <form onSubmit={onSubmit} noValidate>
           <label htmlFor="tips-email">Your work email</label>
           <div className="field-row">

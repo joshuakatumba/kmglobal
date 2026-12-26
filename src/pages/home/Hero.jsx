@@ -32,8 +32,7 @@ export function Hero() {
   // scrolling walks along the street; partway down, evening falls
   useGSAP(() => {
     if (!scene) return;
-    // on a slow connection the visitor has already seen the open shops, so don't close them again
-    scene.openAll({ instant: performance.now() > 2500 });
+    scene.openAll();
     if (reducedMotion()) return;
     gsap.to(scene.view, {
       az: 0.12, x: 2.4, zoom: 1.22, ease: 'none',
@@ -48,18 +47,19 @@ export function Hero() {
   return (
     <section ref={root} className="hero">
       <div className="container hero-content">
-        <h1 ref={title} className="hero-title">Simple tech and branding for your business</h1>
+        <h1 ref={title} className="hero-title">Technology that keeps your business running</h1>
         <div className="hero-side">
-          <p className="lede">Websites, online shops and everyday IT for restaurants, shops and local offices.</p>
+          <p className="lede">We are an IT company. We plan, build and support the websites, apps, hosting and everyday IT that businesses depend on.</p>
           <div className="actions">
-            <Button to="/services" kind="light">See our services</Button>
-            <Button to="/contact" kind="line">Get in touch</Button>
+            <Button to="/services" kind="light">See our solutions</Button>
+            <Button to="/contact" kind="line">Talk to us</Button>
           </div>
         </div>
       </div>
+      {/* the kmglobal office switches on every business around it */}
       <Street mode="street" className="street" image={{ src: still, width: 1920, height: 560 }} onReady={setScene}
-        alt="A street of small businesses with their shutters up, and the kmglobal office in the middle" />
-      {scene && <p className="street-hint" aria-hidden="true">Tap a shop to close or open it</p>}
+        alt="A street of businesses, each connected by a glowing network line to the kmglobal office in the middle" />
+      {scene && <p className="street-hint" aria-hidden="true">Tap a building to switch it off or on</p>}
     </section>
   );
 }

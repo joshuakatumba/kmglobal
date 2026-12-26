@@ -1,53 +1,46 @@
-import { createRef, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { createRef, useEffect, useMemo, useRef } from 'react';
 import { AnimatedBeam } from '@/components/magicui/animated-beam';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Logo';
+import { Photo } from '../components/Photo';
+import { SolutionCard, TONES } from '../components/SolutionCard';
 import { SERVICES } from '../content';
-import { Link, useRoute } from '../lib/router';
+import { useRoute } from '../lib/router';
 
 export function Services() {
   const { hash } = useRoute();
-  const [open, setOpen] = useState(null);
 
-  // links such as /services#seo open that service
+  // links such as /services#seo go to that card
   useEffect(() => {
-    if (!SERVICES.some((s) => s.id === hash)) return;
-    setOpen(hash);
-    document.getElementById(hash)?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (SERVICES.some((s) => s.id === hash)) document.getElementById(hash)?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [hash]);
 
   return (
     <>
-      <section className="page-head"><div className="container"><h1 className="h1">Practical services for growing businesses</h1></div></section>
-      <div className="container services">
-        <section aria-label="What we do">
-          <ul className="menu-board">
-            {SERVICES.map((s) => {
-              const isOpen = open === s.id;
-              return (
-                <li key={s.id} id={s.id} className="menu-item">
-                  <h2>
-                    <button type="button" aria-expanded={isOpen} aria-controls={`${s.id}-text`} onClick={() => setOpen(isOpen ? null : s.id)}>
-                      <span>{s.name}</span>
-                      <span className="leader" aria-hidden="true" />
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                        <path d="M5 12h14" /><motion.path d="M12 5v14" initial={false} animate={{ scaleY: isOpen ? 0 : 1 }} />
-                      </svg>
-                    </button>
-                  </h2>
-                  {/* always in the page, so that Google reads it */}
-                  <motion.div id={`${s.id}-text`} className="menu-panel" inert={!isOpen} initial={false} animate={{ height: isOpen ? 'auto' : 0 }} transition={{ type: 'spring', bounce: 0, duration: 0.45 }}>
-                    <div><p>{s.text}</p><Link to="/contact" className="text-link">Ask us about this</Link></div>
-                  </motion.div>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="menu-foot"><p>Not sure which one you need?</p><Button to="/contact">Talk to us</Button></div>
-        </section>
-        <Beams active={open} />
-      </div>
+      <section className="page-head">
+        <div className="container split">
+          <div>
+            <h1 className="h1">Business technology solutions</h1>
+            <p className="lede">Choose one, or let us look after all of it. Every solution is planned, built and supported by the same team.</p>
+          </div>
+          <Photo name="team" framed eager ratio={3 / 2} sizes="(min-width: 900px) 560px, 90vw" />
+        </div>
+      </section>
+
+      <section className="container card-grid" aria-label="Our solutions">
+        {SERVICES.map((s, i) => <div key={s.id} className={hash === s.id ? 'is-target' : undefined}><SolutionCard service={s} tone={TONES[i]} as="h2" to="/contact" action="Ask us about this" /></div>)}
+      </section>
+
+      <section className="band band-tint">
+        <div className="container split">
+          <div>
+            <h2 className="h2">Not sure which one you need?</h2>
+            <p className="lede">Tell us what is slowing your business down. We will suggest what fits.</p>
+            <Button to="/contact">Talk to us</Button>
+          </div>
+          <Beams active={SERVICES.some((s) => s.id === hash) ? hash : null} />
+        </div>
+      </section>
     </>
   );
 }
@@ -65,7 +58,7 @@ function Beams({ active }) {
         return (
           <AnimatedBeam key={`${i}-${on}-${idle}`} containerRef={box} fromRef={ref} toRef={hub} curvature={(mid - i) * 14}
             pathColor="#2e2aeb" pathOpacity={0.18} pathWidth={on ? 5 : 3}
-            gradientStartColor={on || idle ? '#2e2aeb' : 'transparent'} gradientStopColor={on || idle ? '#ffc81e' : 'transparent'}
+            gradientStartColor={on || idle ? '#2e2aeb' : 'transparent'} gradientStopColor={on || idle ? '#d9213a' : 'transparent'}
             duration={on ? 2.2 : 5} delay={on ? 0 : i * 0.5} repeatDelay={on ? 0.3 : 1} />
         );
       })}
@@ -77,7 +70,7 @@ function Beams({ active }) {
         <span className="beam-line" />
         <span ref={you} className="beam-you">Your business</span>
       </div>
-      <figcaption>Every service, one point of contact</figcaption>
+      <figcaption>Every solution, one point of contact</figcaption>
     </figure>
   );
 }
