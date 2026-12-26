@@ -1,6 +1,7 @@
 import { Hero } from './home/Hero';
 import { Journey } from './home/Journey';
 import { Solutions } from './home/Solutions';
+import { WorkPreview } from './home/WorkPreview';
 import { Lights } from './home/Lights';
 import { Tips } from './home/Tips';
 import { Link } from '../lib/router';
@@ -11,6 +12,7 @@ export function Home() {
     <>
       <Hero />
       <Solutions />
+      <WorkPreview />
       <Journey />
       <section className="founder">
         <div className="container">

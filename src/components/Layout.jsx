@@ -5,7 +5,7 @@ import { Link, useRoute } from '../lib/router';
 import { Button } from './Button';
 import { Logo } from './Logo';
 
-const NAV = ['/', '/services', '/about', '/contact'];
+const NAV = ['/', '/services', '/work', '/about', '/contact'];
 
 export function Header() {
   const { path } = useRoute();
@@ -18,7 +18,7 @@ export function Header() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
-    const wide = matchMedia('(min-width: 820px)');
+    const wide = matchMedia('(min-width: 960px)');
     const onWide = () => wide.matches && setOpen(false);
     addEventListener('keydown', onKey);
     wide.addEventListener('change', onWide);
@@ -91,6 +91,7 @@ export function Footer() {
           <Link to="/">Home</Link>
           <Link to="/about">Why kmglobal</Link>
           <Link to="/services">Our solutions</Link>
+          <Link to="/work">Our work</Link>
           <Link to="/contact">Contact us</Link>
         </nav>
       </div>

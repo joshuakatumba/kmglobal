@@ -19,6 +19,11 @@ export const PAGES = {
     title: 'Business technology solutions - kmglobal technologies',
     description: 'IT support, web development, mobile apps, web hosting, online shops, web design, Google Search (SEO) and branding for businesses.',
   },
+  '/work': {
+    label: 'Our work',
+    title: 'Our work - kmglobal technologies',
+    description: 'Projects by kmglobal technologies: the TundaGula farm marketplace, Ticket yo event tickets, the Crestline interior design website and a bakery platform.',
+  },
   '/about': {
     label: 'Why us',
     title: 'Why us - kmglobal technologies',
