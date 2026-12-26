@@ -1,0 +1,8 @@
+node_modules
+dist
+.ssr
+.git
+.vercel
+assets
+readme-images
+Claude outputs

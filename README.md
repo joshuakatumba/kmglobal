@@ -1,55 +1,36 @@
-<div align="center">
-  
-  ![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/pixology)
-  ![GitHub stars](https://img.shields.io/github/stars/codewithsadee/pixology?style=social)
-  ![GitHub forks](https://img.shields.io/github/forks/codewithsadee/pixology?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-  [![YouTube Video Views](https://img.shields.io/youtube/views/olASpEtIwRY?style=social)](https://youtu.be/olASpEtIwRY)
+# kmglobal technologies website
 
-  <br />
-  <br />
+React site built with Vite. Every page is also written out as plain HTML during the build, so search engines can read it.
 
-  <h2 align="center">Pixology - Digital Agency Website</h2>
+## Run it on your computer
 
-  Pixology is a fully responsive digital agency website, <br />Responsive for all devices, build using HTML, CSS, and JavaScript.
-
-  <a href="https://codewithsadee.github.io/pixology/"><strong>➥ Live Demo</strong></a>
-
-</div>
-
-<br />
-
-### Demo Screeshots
-
-![Pixology Desktop Demo](./readme-images/desktop.png "Desktop Demo")
-
-### Prerequisites
-
-Before you begin, ensure you have met the following requirements:
-
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
-
-### Run Locally
-
-To run **Pixology** locally, run this command on your git bash:
-
-Linux and macOS:
+Needs [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
-sudo git clone https://github.com/codewithsadee/pixology.git
+npm install
+npm run dev
 ```
 
-Windows:
+Then open http://localhost:5173.
 
-```bash
-git clone https://github.com/codewithsadee/pixology.git
-```
+## Put it online
 
-### Contact
+Vercel builds and publishes the site each time you push to `main`. The settings are in `vercel.json`.
 
-If you want to contact with me you can reach me at [Twitter](https://www.twitter.com/codewithsadee).
+## Change things
 
-### License
+| What | Where |
+| --- | --- |
+| Services, steps, reasons, email, page titles | `src/content.js` |
+| Receive form messages directly | `FORM_ENDPOINT` in `src/content.js` |
+| Colours, sizes, spacing | top of `src/styles.css` |
+| Shop names in the 3D street | `SHOPS` in `src/scenes/street.js` |
+| Logo | `src/components/Logo.jsx` |
 
-This project is **free to use** and does not contains any license.
-# kmglobal
+## What does what
+
+- **three.js**: the 3D street and shop (`src/scenes/street.js`)
+- **GSAP**: everything tied to scrolling, and the headline
+- **p5.js**: the light sign (`src/scenes/sign.js`)
+- **Motion**: menus, buttons, the services list, form replies
+- **Magic UI**: Animated Beam (Services) and Border Beam (Contact), in `src/components/magicui`, MIT licence
