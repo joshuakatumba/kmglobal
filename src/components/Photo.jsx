@@ -12,6 +12,10 @@ export const PHOTOS = {
   team: { src: '1739302750702-e26a61113758', alt: 'Three colleagues looking at a laptop together' },
   laptops: { src: '1739303987902-eccc301b09fc', alt: 'Two smiling women holding laptops' },
   message: { src: '1758519291531-e96279895745', alt: 'A man in a shirt and tie smiling at his phone' },
+  market: { src: '1575303093127-18b3c4ef8c41', alt: 'A woman selling fresh tomatoes at her market stall' },
+  crowd: { src: '1501386761578-eac5c94b800a', alt: 'A smiling man with his hand up in a concert crowd' },
+  livingRoom: { src: '1631510083755-11ecb5172d81', alt: 'A sunny living room with a green sofa and bright cushions' },
+  pastries: { src: '1483695028939-5bb13f8648b0', alt: 'Trays of fresh golden pastries' },
   call: { src: '1758876202167-f81c995c3fdc', alt: 'A woman on the phone at her desk' },
 };
 

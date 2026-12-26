@@ -334,21 +334,6 @@ canvas { touch-action: pan-y pinch-zoom !important; }
 
 /* ---------- our work ---------- */
 
-.browser { overflow: hidden; border-radius: 1.2rem; background: #fff; box-shadow: 0 2.4rem 4.8rem -1.6rem rgb(9 7 60 / 0.55); }
-.browser-bar { display: flex; align-items: center; gap: 0.6rem; height: 3.4rem; padding-inline: 1.4rem; background: var(--navy); }
-.browser-bar i { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--red); }
-.browser-bar i:nth-child(2) { background: var(--sun); }
-.browser-bar i:nth-child(3) { background: #a9a7ff; }
-.browser-bar span { margin-left: 0.8rem; font-size: 1.3rem; color: var(--on-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.browser-view { aspect-ratio: 16 / 10; overflow: hidden; }
-.browser-view img { width: 100%; }
-
-.project-stage { padding: clamp(2rem, 4vw, 5.6rem); border-radius: var(--r-lg); }
-.stage-blue { background: var(--blue); }
-.stage-sun { background: var(--sun); }
-.stage-night { background: var(--night); }
-.stage-red { background: var(--red); }
-
 .work-head .lede { max-width: 46ch; }
 .project { background: #fff; padding-block: clamp(4.8rem, 7vw, 8.8rem); }
 .project:nth-of-type(odd) { background: var(--tint); }
@@ -363,7 +348,7 @@ canvas { touch-action: pan-y pinch-zoom !important; }
 .ticks svg { flex: none; width: 2.4rem; height: 2.4rem; padding: 0.4rem; border-radius: 0.6rem; background: var(--sun); color: var(--navy); stroke-width: 3; }
 @media (min-width: 960px) {
   .project-row { grid-template-columns: 7fr 5fr; gap: 6.4rem; }
-  .project:nth-of-type(odd) .project-stage { order: 2; }
+  .project:nth-of-type(odd) .project-photo { order: 2; }
   .project:nth-of-type(odd) .project-row { grid-template-columns: 5fr 7fr; }
 }
 
@@ -374,12 +359,11 @@ canvas { touch-action: pan-y pinch-zoom !important; }
 .work-preview { background: var(--night); color: var(--on-dark); padding-block: clamp(6.4rem, 9vw, 11rem); }
 .work-preview .h2, .work-preview .h3 { color: #fff; }
 .work-preview .solutions-head { flex-wrap: wrap; }
-.work-preview .stage-night { background: #a9a7ff; }
 .work-grid { display: grid; gap: 4rem 3.2rem; margin-top: 4rem; }
 .work-card { min-width: 0; }
 .work-card .h3 { margin-top: 2rem; font-size: 2.6rem; text-decoration: underline 2px transparent; text-underline-offset: 0.25em; transition: text-decoration-color 0.2s; }
 .work-card:hover .h3 { text-decoration-color: var(--sun); }
-.work-preview :focus-visible, .work-end :focus-visible, .stage-blue :focus-visible { outline-color: var(--sun); }
+.work-preview :focus-visible, .work-end :focus-visible { outline-color: var(--sun); }
 @media (min-width: 760px) { .work-grid { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- why us ---------- */

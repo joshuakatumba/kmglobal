@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { BrowserFrame } from '../components/BrowserFrame';
 import { Button } from '../components/Button';
+import { Photo } from '../components/Photo';
 import { useRoute } from '../lib/router';
 import { PROJECTS } from '../work';
 
@@ -25,7 +25,7 @@ export function Work() {
       {PROJECTS.map((p, i) => (
         <section key={p.id} id={p.id} className="project" aria-labelledby={`${p.id}-name`}>
           <div className="container project-row">
-            <div className={`project-stage stage-${p.tone}`}><BrowserFrame project={p} eager={i === 0} /></div>
+            <Photo name={p.photo} className="project-photo" sizes="(min-width: 960px) 680px, 92vw" eager={i === 0} />
             <div className="project-copy">
               <p className="project-kind">{p.kind}</p>
               <h2 className="h2" id={`${p.id}-name`}>{p.name}</h2>

@@ -1,5 +1,5 @@
-import { BrowserFrame } from '../../components/BrowserFrame';
 import { Button } from '../../components/Button';
+import { Photo } from '../../components/Photo';
 import { Link } from '../../lib/router';
 import { PROJECTS } from '../../work';
 
@@ -14,7 +14,7 @@ export function WorkPreview() {
         <div className="work-grid">
           {PROJECTS.map((p) => (
             <Link key={p.id} to={`/work#${p.id}`} className="work-card">
-              <div className={`project-stage stage-${p.tone}`}><BrowserFrame project={p} /></div>
+              <Photo name={p.photo} sizes="(min-width: 760px) 600px, 92vw" />
               <h3 className="h3">{p.name}</h3>
               <p>{p.short}</p>
             </Link>
