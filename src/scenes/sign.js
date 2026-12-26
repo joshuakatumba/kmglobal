@@ -1,5 +1,5 @@
 /** "Your name in lights": a bulb sign drawn with p5.js. */
-import { reducedMotion } from '../lib/utils';
+import { isSmall, reducedMotion } from '../lib/utils';
 
 export function createSign(P5, el, text) {
   P5.disableFriendlyErrors = true;
@@ -77,7 +77,7 @@ export function createSign(P5, el, text) {
       const cv = p.createCanvas(el.clientWidth, el.clientHeight);
       cv.parent(el);
       cv.elt.setAttribute('aria-hidden', 'true');
-      p.frameRate(40);
+      p.frameRate(isSmall() ? 30 : 40);
       shown = text;
       layout();
       write = (next) => { if (next === shown) return; shown = next; spell(shown); if (reduced) p.redraw(); };

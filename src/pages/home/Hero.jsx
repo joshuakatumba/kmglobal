@@ -5,7 +5,7 @@ import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 import { Button } from '../../components/Button';
 import { Street } from '../../components/Street';
-import { reducedMotion } from '../../lib/utils';
+import { isSmall, reducedMotion } from '../../lib/utils';
 import still from '../../assets/street.webp';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -14,9 +14,9 @@ export function Hero() {
   const root = useRef(null), title = useRef(null);
   const [scene, setScene] = useState(null);
 
-  // the headline rises line by line
+  // the headline rises line by line; on phones it is simply there, so the page reads at once
   useGSAP(() => {
-    if (reducedMotion()) { title.current.classList.add('is-ready'); return; }
+    if (reducedMotion() || isSmall()) { title.current.classList.add('is-ready'); return; }
     let split, gone = false;
     document.fonts.ready.then(() => {
       if (gone) return;
@@ -32,7 +32,8 @@ export function Hero() {
   // scrolling walks along the street; partway down, evening falls
   useGSAP(() => {
     if (!scene) return;
-    scene.openAll();
+    // on a slow connection the visitor has already seen the open shops, so don't close them again
+    scene.openAll({ instant: performance.now() > 2500 });
     if (reducedMotion()) return;
     gsap.to(scene.view, {
       az: 0.12, x: 2.4, zoom: 1.22, ease: 'none',

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/Button';
 import { useRoute } from '../../lib/router';
-import { store } from '../../lib/utils';
+import { saveData, store } from '../../lib/utils';
 
 export function Lights() {
   const { go } = useRoute();
@@ -13,6 +13,7 @@ export function Lights() {
 
   // p5.js is large, so it is only fetched when the sign is close to view
   useEffect(() => {
+    if (saveData()) return;
     let gone = false;
     const io = new IntersectionObserver(async ([e]) => {
       if (!e.isIntersecting) return;
@@ -21,7 +22,7 @@ export function Lights() {
         const [{ default: P5 }, { createSign }] = await Promise.all([import('p5'), import('../../scenes/sign'), document.fonts.load('700 40px "Figtree Variable"')]);
         if (!gone) sign.current = createSign(P5, box.current, latest.current);
       } catch { /* the plain text sign stays */ }
-    }, { rootMargin: '900px' });
+    }, { rootMargin: '600px' });
     io.observe(box.current);
     return () => { gone = true; io.disconnect(); sign.current?.destroy(); };
   }, []);

@@ -56,8 +56,8 @@ export function Contact() {
           <form onSubmit={onSubmit} noValidate aria-label="Contact form">
             <div><label htmlFor="full_name">Full name</label><input {...field('full_name')} type="text" autoComplete="name" /></div>
             <div className="form-pair">
-              <div><label htmlFor="email">Email</label><input {...field('email')} type="email" autoComplete="email" /></div>
-              <div><label htmlFor="contact">Phone</label><input {...field('contact')} type="tel" autoComplete="tel" /></div>
+              <div><label htmlFor="email">Email</label><input {...field('email')} type="email" inputMode="email" autoCapitalize="none" autoComplete="email" /></div>
+              <div><label htmlFor="contact">Phone</label><input {...field('contact')} type="tel" inputMode="tel" autoComplete="tel" /></div>
             </div>
             <div><label htmlFor="message">Message</label><textarea {...field('message')} value={message} onChange={(e) => setMessage(e.target.value)} /></div>
             <Button type="submit" disabled={busy}>Send message</Button>

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import gsap from 'gsap';
-import { reducedMotion } from '../lib/utils';
+import { isSmall, reducedMotion } from '../lib/utils';
 
 const C = {
   cobalt: '#2e2aeb', deep: '#1a16b0', night: '#0f0c6b', lilac: '#a9a7ff',
@@ -194,10 +194,10 @@ function buildShop(spec, i, shared, reduced) {
     if ('shutter' in to) gsap.to(state, { shutter: to.shutter, duration: 1.1, delay: delay + 0.1, ease: 'power3.inOut', onUpdate: apply, overwrite: 'auto' });
     if ('sign' in to) gsap.to(state, { sign: to.sign, duration: 0.9, delay: delay + 0.35, ease: to.sign ? 'back.out(1.6)' : 'power2.in', onUpdate: apply, overwrite: 'auto' });
   };
-  shop.toggle = (openIt, delay) => {
+  shop.toggle = (openIt, delay, instant) => {
     shop.open = openIt;
     const v = openIt ? 1 : 0;
-    shop.set({ shutter: v, sign: v, lights: v }, delay);
+    if (instant) { Object.assign(state, { shutter: v, sign: v, lights: v }); apply(); } else shop.set({ shutter: v, sign: v, lights: v }, delay);
   };
   g.traverse((o) => { o.userData.shop = shop; });
   return shop;
@@ -238,6 +238,7 @@ function buildPerson(color, skin) {
  */
 export async function createStreet(el, mode) {
   const reduced = reducedMotion();
+  const small = isSmall();
   const listeners = new AbortController();
   const { signal } = listeners;
   let renderer;
@@ -248,7 +249,7 @@ export async function createStreet(el, mode) {
   try { await document.fonts.load('700 40px "Figtree Variable"'); } catch (e) { /* falls back to sans-serif */ }
 
   const single = mode === 'single';
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
   renderer.shadowMap.enabled = true;
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
@@ -261,14 +262,14 @@ export async function createStreet(el, mode) {
   const sunLight = new THREE.DirectionalLight('#fffaf0', 1.75);
   sunLight.position.set(-9, 13, 12);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 1024);
-  Object.assign(sunLight.shadow.camera, { left: -19, right: 19, top: 9, bottom: -9, near: 1, far: 50 });
+  sunLight.shadow.mapSize.set(small ? 1024 : 2048, small ? 512 : 1024);
+  Object.assign(sunLight.shadow.camera, { left: small ? -14 : -19, right: small ? 14 : 19, top: 9, bottom: -9, near: 1, far: 50 });
   sunLight.shadow.bias = -0.0006;
   sunLight.shadow.normalBias = 0.03;
   scene.add(sunLight);
 
   const shared = { shutter: shutterTexture(), glow: glowTexture() };
-  const specs = single ? [{ ...SHOPS[4], name: 'Your shop', h: 4.1, stripes: [C.sun, C.white] }] : SHOPS;
+  const specs = single ? [{ ...SHOPS[4], name: 'Your shop', h: 4.1, stripes: [C.sun, C.white] }] : small && innerHeight > innerWidth ? SHOPS.slice(1, 10) : SHOPS;
   const gap = 0.14;
   const total = specs.reduce((s, x) => s + x.w + gap, -gap);
   // centre the row on the restaurant, office and shop
@@ -341,6 +342,7 @@ export async function createStreet(el, mode) {
 
   let visible = true, last = 0;
   const frame = (t) => {
+    if (small && t - last < 30) return; // 30 frames a second is plenty on a phone, and kinder to the battery
     const dt = Math.min((t - last) / 1000, 0.05); last = t;
     eased.px += (pointer.x - eased.px) * 0.05; eased.py += (pointer.y - eased.py) * 0.05;
     if (mark) mark.rotation.y = Math.sin(t / 1600) * 0.55;
@@ -360,6 +362,7 @@ export async function createStreet(el, mode) {
   document.addEventListener('visibilitychange', run, { signal });
 
   if (!reduced) addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
     pointer.x = e.clientX / innerWidth * 2 - 1; pointer.y = e.clientY / innerHeight * 2 - 1;
   }, { passive: true, signal });
 
@@ -372,7 +375,7 @@ export async function createStreet(el, mode) {
       ray.setFromCamera(v, camera);
       return ray.intersectObjects(shops.map((s) => s.group), true)[0]?.object.userData.shop;
     };
-    canvas.addEventListener('pointermove', (e) => { canvas.style.cursor = pick(e) ? 'pointer' : ''; });
+    canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') canvas.style.cursor = pick(e) ? 'pointer' : ''; });
     canvas.addEventListener('click', (e) => { const s = pick(e); if (s) { s.toggle(!s.open); if (reduced) render(); } });
   }
 
@@ -380,10 +383,10 @@ export async function createStreet(el, mode) {
 
   const api = {
     view, render, canvas,
-    openAll() {
+    openAll({ instant = false } = {}) {
       // from the middle outwards, like a street waking up
       shops.map((s) => [s, Math.abs(s.group.position.x)]).sort((a, b) => a[1] - b[1])
-        .forEach(([s], i) => s.toggle(true, 0.35 + i * 0.22));
+        .forEach(([s], i) => s.toggle(true, 0.35 + i * 0.22, instant));
       if (reduced) render();
     },
     setNight(on) {
