@@ -31,4 +31,18 @@ export const PROJECTS = [
     text: 'A platform for a bakery and sweet shop, where each customer signs in to their own account. Ask us and we will walk you through it.',
     points: ['Customer accounts', 'Made for bakeries and sweet shops'],
   },
+  {
+    id: 'medicare', name: 'Medicare', kind: 'Online hospital demo', link: 'https://medicare-online-hospital.vercel.app',
+    photo: 'nurse',
+    short: 'Book a doctor by video, by phone or in person.',
+    text: 'A concept online hospital. Patients pick a department and a doctor, choose a free time, and change or cancel the visit later. The doctors are made up, so try a booking.',
+    points: ['Search doctors by name, problem or language', 'Video, phone and hospital visits', 'Move or cancel a visit at any time'],
+  },
+  {
+    id: 'ondine-clinic', name: 'Ondine Clinic', kind: 'Clinic website demo', link: 'https://ondine-clinic.vercel.app',
+    photo: 'consultation',
+    short: 'A calm, clear website for a surgery clinic.',
+    text: 'A concept website for a plastic surgery clinic. Each operation has its own page with recovery time and risks, and drawings show what surgery changes.',
+    points: ['A page for each of 8 operations', 'Before and after drawings you can drag', 'Consultation request form'],
+  },
 ];

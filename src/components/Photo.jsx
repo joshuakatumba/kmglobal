@@ -16,6 +16,8 @@ export const PHOTOS = {
   crowd: { src: '1501386761578-eac5c94b800a', alt: 'A smiling man with his hand up in a concert crowd' },
   livingRoom: { src: '1631510083755-11ecb5172d81', alt: 'A sunny living room with a green sofa and bright cushions' },
   pastries: { src: '1483695028939-5bb13f8648b0', alt: 'Trays of fresh golden pastries' },
+  nurse: { src: '/work/medicare.webp', alt: 'A nurse in blue scrubs caring for a patient' },
+  consultation: { src: '/work/ondine.webp', alt: 'Two women talking during a consultation, one taking notes' },
   call: { src: '1758876202167-f81c995c3fdc', alt: 'A woman on the phone at her desk' },
 };
 
